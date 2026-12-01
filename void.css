@@ -766,3 +766,204 @@ article > .lede {
 .nearby a {
   min-width: 0;
 }
+
+/* The headings of a note, folded under one word */
+
+.toc {
+  margin: 28px 0 0;
+  font-size: 13px;
+}
+
+.toc summary {
+  cursor: pointer;
+}
+
+.toc ol {
+  margin: 10px 0 0;
+  padding-left: 1.6em;
+}
+
+.toc ol ol {
+  margin-top: 2px;
+}
+
+.toc li {
+  margin: 2px 0;
+}
+
+.toc li::marker {
+  color: var(--muted);
+}
+
+/* The link of a heading to itself, when the site asks Zola for one: a mark that shows with the
+   heading under the pointer, and always where there is no pointer */
+
+.zola-anchor {
+  margin-inline: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+}
+
+.zola-anchor::before {
+  content: "#";
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > .zola-anchor,
+.zola-anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .zola-anchor {
+    opacity: 1;
+  }
+}
+
+/* An alert, written `> [!NOTE]`: a block marked by a square and the name of its kind */
+
+.prose blockquote[class^="markdown-alert"] {
+  padding: 2px 0 2px 16px;
+  border-left: 1px solid var(--muted);
+  color: var(--fg);
+}
+
+.prose blockquote[class^="markdown-alert"]::before {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font: var(--weight) 11px var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.prose blockquote[class^="markdown-alert"] > :last-child {
+  margin-bottom: 0;
+}
+
+.prose .markdown-alert-note::before {
+  content: "■ note";
+}
+
+.prose .markdown-alert-tip::before {
+  content: "■ tip";
+}
+
+.prose .markdown-alert-important::before {
+  content: "■ important";
+}
+
+.prose .markdown-alert-warning::before {
+  content: "■ warning";
+}
+
+.prose .markdown-alert-caution::before {
+  content: "■ caution";
+}
+
+:lang(ko) .prose .markdown-alert-note::before {
+  content: "■ 참고";
+}
+
+:lang(ko) .prose .markdown-alert-tip::before {
+  content: "■ 도움말";
+}
+
+:lang(ko) .prose .markdown-alert-important::before {
+  content: "■ 중요";
+}
+
+:lang(ko) .prose .markdown-alert-warning::before {
+  content: "■ 주의";
+}
+
+:lang(ko) .prose .markdown-alert-caution::before {
+  content: "■ 경고";
+}
+
+.prose .markdown-alert-tip,
+.prose .markdown-alert-important {
+  border-left-color: var(--accent);
+}
+
+.prose .markdown-alert-tip::before,
+.prose .markdown-alert-important::before {
+  color: var(--accent);
+}
+
+.prose .markdown-alert-warning,
+.prose .markdown-alert-caution {
+  border-left-style: dotted;
+  border-left-width: 2px;
+}
+
+/* Code coloured by Zola. It writes both colours of a token and lets the scheme of the block
+   choose: the scheme the reader picked with the switch has to reach the block. */
+
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.giallo-ln {
+  display: inline-block;
+  min-width: 3ch;
+  margin-right: 1em;
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+
+:root[data-scheme="light"] pre.giallo {
+  color-scheme: light !important;
+}
+
+:root[data-scheme="dark"] pre.giallo {
+  color-scheme: dark !important;
+}
+
+/* A list of terms and what they mean */
+
+.prose dl {
+  margin: 0 0 1.4em;
+}
+
+.prose dt {
+  color: var(--ink);
+  font: var(--weight) 14px var(--mono);
+}
+
+.prose dd {
+  margin: 2px 0 12px 16px;
+}
+
+/* The pages of a list cut in pages, and the page that searches */
+
+nav.pager {
+  align-items: baseline;
+  margin: -18px 0 48px;
+  font-size: 13px;
+}
+
+.search input {
+  width: 100%;
+  margin: 8px 0 20px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: var(--weight) 16px var(--mono);
+}
+
+.search input:focus {
+  outline: 0;
+  border-bottom-color: var(--accent);
+}
+
+.search-results small {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

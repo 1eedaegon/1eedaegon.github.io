@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>검색 · 1eedaegon</title>
+  <meta name="description" content="이 블로그의 노트를 찾습니다.">
+  <link rel="canonical" href="https://1eedaegon.github.io/search/">
+  <meta property="og:site_name" content="1eedaegon">
+  <meta property="og:title" content="검색">
+  <meta property="og:description" content="이 블로그의 노트를 찾습니다.">
+  <meta property="og:url" content="https://1eedaegon.github.io/search/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/atom+xml" title="1eedaegon" href="https://1eedaegon.github.io/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/void.css?h=40038c646c92e3ef1958">
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/" aria-label="1eedaegon"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/series/">시리즈</a>
+      <a href="https://1eedaegon.github.io/tags/">태그</a>
+      <a href="https://1eedaegon.github.io/search/">검색</a>
+      <a href="https://1eedaegon.github.io/about/">소개</a>
+      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
+    </nav>
+  </header>
+  <main>
+<p class="eyebrow">검색</p>
+<h1>검색</h1>
+<form class="search" role="search" hidden>
+  <input type="search" name="q" autocomplete="off" aria-label="찾을 낱말" placeholder="찾을 낱말">
+</form>
+<noscript><p class="muted">검색하려면 스크립트가 켜져 있어야 합니다.</p></noscript>
+<p class="muted search-status" role="status"></p>
+<ul class="entries search-results"></ul>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+<script>
+  (() => {
+    const INDEX = "https://1eedaegon.github.io/search_index.ko.json";
+    const NONE = "찾은 것이 없습니다";
+    const SHOWN = 30;
+    const AROUND = 60;
+    const form = document.querySelector(".search");
+    const input = form.querySelector("input");
+    const status = document.querySelector(".search-status");
+    const results = document.querySelector(".search-results");
+    let notes = null;
+
+    // A note is found when it holds every word, wherever in a word: this is what finds a
+    // Korean noun under its particle. A word found in a title counts more than one in the text.
+    const search = (query) => {
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      return notes
+        .map((note) => {
+          const title = note.title.toLowerCase();
+          const body = note.body.toLowerCase();
+          if (!words.every((word) => title.includes(word) || body.includes(word))) return null;
+          const inTitle = words.filter((word) => title.includes(word)).length;
+          const at = Math.max(0, body.indexOf(words[0]));
+          const from = Math.max(0, at - AROUND);
+          const excerpt = (from > 0 ? "…" : "") + note.body.slice(from, at + AROUND * 2).replace(/\s+/g, " ").trim();
+          return { note, inTitle, excerpt };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.inTitle - a.inTitle)
+        .slice(0, SHOWN);
+    };
+
+    const show = (query) => {
+      const found = search(query);
+      results.replaceChildren(
+        ...found.map(({ note, excerpt }) => {
+          const item = document.createElement("li");
+          const row = document.createElement("div");
+          const link = document.createElement("a");
+          const text = document.createElement("small");
+          row.className = "row";
+          link.href = note.url;
+          link.textContent = note.title;
+          text.textContent = excerpt;
+          row.append(link);
+          item.append(row, text);
+          return item;
+        })
+      );
+      status.textContent = query.trim() && !found.length ? NONE : "";
+    };
+
+    form.hidden = false;
+    form.addEventListener("submit", (event) => event.preventDefault());
+    fetch(INDEX)
+      .then((response) => response.json())
+      .then((index) => {
+        // The index also lists the sections and this page: only what has a text is a note
+        notes = index.filter((entry) => entry.body && entry.url !== location.href.split(/[?#]/)[0]);
+        input.value = new URLSearchParams(location.search).get("q") || "";
+        input.addEventListener("input", () => show(input.value));
+        show(input.value);
+        input.focus();
+      })
+      .catch(() => {
+        status.textContent = NONE;
+      });
+  })();
+</script>
+
+</body>
+</html>
