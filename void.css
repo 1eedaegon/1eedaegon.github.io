@@ -472,6 +472,14 @@ article > time + small {
   text-underline-offset: 4px;
 }
 
+/* A link that leaves the site says so */
+
+.prose a[rel~="external"]::after {
+  content: "↗";
+  margin-left: 2px;
+  font: 0.75em var(--mono);
+}
+
 .prose a:hover,
 .references a:hover {
   text-decoration-style: solid;
