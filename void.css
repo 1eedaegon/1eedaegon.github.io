@@ -3,10 +3,10 @@
 :root {
   color-scheme: dark;
   --bg: #111;
-  --fg: #bcbcbc;
-  --ink: #e6e6e6;
-  --muted: #858585;
-  --accent: #a4b5a9;
+  --fg: #d7d7d7;
+  --ink: #f5f5f5;
+  --muted: #a8a8a8;
+  --accent: #b5cfbd;
   --rule: #333;
   --dot: #2e2e2e;
   --dot-strong: #4a4a4a;
@@ -27,7 +27,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 14px/1.75 var(--mono);
+  /* Medium where the font has it: light text on a dark surface reads thinner than it is */
+  font: 500 14px/1.75 var(--mono);
 }
 
 main,
@@ -141,7 +142,7 @@ h1 {
 
 h2 {
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   margin-top: 40px;
 }
 
@@ -157,7 +158,8 @@ p {
   gap: 10px;
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -286,7 +288,7 @@ p {
 
 .entries small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .index a {
@@ -378,7 +380,7 @@ article > time + small {
 }
 
 .prose {
-  font: 16px/1.85 var(--sans);
+  font: 500 16px/1.85 var(--sans);
   margin-top: 44px;
   overflow-wrap: anywhere;
 }
@@ -400,7 +402,7 @@ article > time + small {
 .prose h4 {
   color: var(--ink);
   font-family: var(--mono);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   margin: 2.4em 0 0.8em;
 }
@@ -452,7 +454,7 @@ article > time + small {
 }
 
 .prose code {
-  font: 0.85em var(--mono);
+  font: 500 0.85em var(--mono);
   color: var(--ink);
 }
 
@@ -484,7 +486,7 @@ article > time + small {
 }
 
 .prose th {
-  font: 500 12px var(--mono);
+  font: 600 12px var(--mono);
   color: var(--muted);
 }
 
