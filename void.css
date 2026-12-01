@@ -1,7 +1,8 @@
-/* void: an empty surface drawn with dots. No script, no web font, no motion. */
+/* void: an empty surface drawn with dots, dark or light with the system. No script, no web font,
+   no motion. */
 
 :root {
-  color-scheme: dark;
+  color-scheme: dark light;
   --bg: #111;
   --fg: #d7d7d7;
   --ink: #f5f5f5;
@@ -10,6 +11,8 @@
   --rule: #333;
   --dot: #2e2e2e;
   --dot-strong: #4a4a4a;
+  /* Light text on a dark surface reads thinner than it is: it is set in medium where the font has it */
+  --weight: 500;
   --width: 640px;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --sans: system-ui, sans-serif;
@@ -17,6 +20,22 @@
   /* The two patterns everything is drawn with: a grid of dots and a line of dots */
   --grid: radial-gradient(var(--dot) 0.8px, transparent 1.2px) 0 0 / 12px 12px;
   --line: radial-gradient(var(--dot-strong) 0.8px, transparent 1.2px) 0 50% / 6px 6px repeat-x;
+}
+
+/* The same page on paper, when the system asks for light: warm rather than white, to rest the eyes */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f1ea;
+    --fg: #34332e;
+    --ink: #161613;
+    --muted: #6a6860;
+    --accent: #3d6650;
+    --rule: #d5d2c7;
+    --dot: #dad7cc;
+    --dot-strong: #b4b0a3;
+    --weight: 400;
+  }
 }
 
 * {
@@ -27,8 +46,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  /* Medium where the font has it: light text on a dark surface reads thinner than it is */
-  font: 500 14px/1.75 var(--mono);
+  font: var(--weight) 14px/1.75 var(--mono);
 }
 
 main,
@@ -159,7 +177,7 @@ p {
   margin: 0;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: var(--weight);
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -399,7 +417,7 @@ article > time + small {
 }
 
 .prose {
-  font: 500 16px/1.85 var(--sans);
+  font: var(--weight) 16px/1.85 var(--sans);
   margin-top: 44px;
   overflow-wrap: anywhere;
 }
@@ -473,7 +491,7 @@ article > time + small {
 }
 
 .prose code {
-  font: 500 0.85em var(--mono);
+  font: var(--weight) 0.85em var(--mono);
   color: var(--ink);
 }
 
@@ -653,7 +671,7 @@ math > mtable.multiline-equation mtr:not(:last-child) mtd {
 article > .lede {
   margin: 0 0 14px;
   max-width: 52ch;
-  font: 500 16px/1.6 var(--sans);
+  font: var(--weight) 16px/1.6 var(--sans);
 }
 
 /* See also: a short list, each note behind a line of dots that grows with its distance */
