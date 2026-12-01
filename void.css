@@ -333,8 +333,27 @@ p {
   top: 10px;
 }
 
-.sequence [aria-current] {
+/* On a page of the series, its own entry is lit and the others step back */
+
+.sequence:has([aria-current]) li::before {
+  background: var(--dot-strong);
+}
+
+.sequence:has([aria-current]) a {
   color: var(--muted);
+}
+
+.sequence:has([aria-current]) a:hover,
+.sequence:has([aria-current]) a:focus-visible {
+  color: var(--accent);
+}
+
+.sequence li:has([aria-current])::before {
+  background: var(--accent);
+}
+
+.sequence [aria-current] {
+  color: var(--ink);
 }
 
 .pager {
@@ -344,7 +363,7 @@ p {
   margin-top: 20px;
 }
 
-/* What surrounds an article: references, related notes, backlinks */
+/* What surrounds an article: references, the notes to see also, the series */
 
 .meta-block {
   margin-top: 44px;
@@ -627,4 +646,74 @@ math > mtable.multiline-equation mtr:not(:last-child) mtd {
   .prose p:has(> img:only-child) {
     padding: 18px 12px;
   }
+}
+
+/* The line under a title that says what the note is about */
+
+article > .lede {
+  margin: 0 0 14px;
+  max-width: 52ch;
+  font: 500 16px/1.6 var(--sans);
+}
+
+/* See also: each note sits at the end of a line of dots, the nearest on the shortest line */
+
+.meta-block .nearby {
+  --step: clamp(14px, 6vw, 40px);
+  position: relative;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 22px;
+}
+
+.nearby li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 0;
+}
+
+.nearby li::before {
+  content: "";
+  flex: none;
+  width: var(--step);
+  height: 6px;
+  background: var(--line);
+}
+
+.nearby li:nth-child(2)::before {
+  width: calc(var(--step) * 2);
+}
+
+.nearby li:nth-child(3)::before {
+  width: calc(var(--step) * 3);
+}
+
+.nearby li:nth-child(4)::before {
+  width: calc(var(--step) * 4);
+}
+
+.nearby li:nth-child(n + 5)::before {
+  width: calc(var(--step) * 5);
+}
+
+.nearby a {
+  min-width: 0;
+  color: var(--ink);
+}
+
+.nearby a::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 10px;
+  vertical-align: 0.15em;
+  background: var(--accent);
+}
+
+.nearby a:hover,
+.nearby a:focus-visible {
+  color: var(--accent);
 }
