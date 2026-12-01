@@ -989,3 +989,52 @@ nav.pager {
   font-size: 11px;
   letter-spacing: 0.09em;
 }
+
+/* A search form: the field, and a magnifying glass at its right end that sends the words */
+
+form.search {
+  position: relative;
+}
+
+form.search input {
+  padding-right: 28px;
+}
+
+form.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+form.search button {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  height: 36px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.hero + form.search button {
+  bottom: 40px;
+  height: 34px;
+}
+
+form.search button:hover,
+form.search button:focus-visible {
+  color: var(--accent);
+}
+
+form.search svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+
+.listing[hidden],
+.index li[hidden] {
+  display: none;
+}

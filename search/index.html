@@ -16,7 +16,7 @@
   <meta property="og:locale" content="ko">
   <meta name="twitter:card" content="summary">
   <link rel="alternate" type="application/atom+xml" title="1eedaegon" href="https://1eedaegon.github.io/atom.xml">
-  <link rel="stylesheet" href="https://1eedaegon.github.io/void.css?h=71ae7a625b110fab2b04">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/void.css?h=ae64888e36986617e80d">
 </head>
 <body>
   <header>
@@ -32,8 +32,12 @@
   <main>
 <p class="eyebrow">검색</p>
 <h1>검색</h1>
-<form class="search" role="search" hidden>
-  <input type="search" name="q" autocomplete="off" aria-label="찾을 낱말" placeholder="찾을 낱말">
+<form class="search" role="search" data-index="https://1eedaegon.github.io/search_index.ko.json" data-none="찾은 것이 없습니다" data-focus hidden>
+<input type="search" name="q" autocomplete="off" aria-label="찾을 낱말" placeholder="검색">
+  <button type="submit" aria-label="검색">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5"/></svg>
+  </button>
+
 </form>
 <noscript><p class="muted">검색하려면 스크립트가 켜져 있어야 합니다.</p></noscript>
 <p class="muted search-status" role="status"></p>
@@ -64,74 +68,106 @@
   </script>
 <script>
   (() => {
-    const INDEX = "https://1eedaegon.github.io/search_index.ko.json";
-    const NONE = "찾은 것이 없습니다";
+    const form = document.querySelector("form.search[data-filter], form.search[data-index]");
+    if (!form) return;
+    const input = form.querySelector("input");
     const SHOWN = 30;
     const AROUND = 60;
-    const form = document.querySelector(".search");
-    const input = form.querySelector("input");
-    const status = document.querySelector(".search-status");
+    const WAIT = 80;
+    form.hidden = false;
+    form.addEventListener("submit", (event) => event.preventDefault());
+
+    if (form.dataset.filter) {
+      const items = [...document.querySelectorAll(form.dataset.filter)];
+      input.addEventListener("input", () => {
+        const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        for (const item of items) {
+          const text = item.textContent.toLowerCase();
+          item.hidden = !words.every((word) => text.includes(word));
+        }
+      });
+      return;
+    }
+
     const results = document.querySelector(".search-results");
+    const status = document.querySelector(".search-status");
+    const listing = document.querySelector(".listing");
+    const scope = form.dataset.scope ? new Set(JSON.parse(document.querySelector(form.dataset.scope).textContent)) : null;
     let notes = null;
+    let loading = null;
+    let timer = 0;
+
+    // The index also lists sections and pages without a text: only what has a text is a note
+    const load = () =>
+      (loading ||= fetch(form.dataset.index)
+        .then((response) => response.json())
+        .then((index) => {
+          notes = index
+            .filter((entry) => entry.body && (!scope || scope.has(entry.url)))
+            .map((entry) => {
+              // The description is in the index when the site asks for it: it is searched too
+              const text = (entry.description ? entry.description + " " : "") + entry.body;
+              return { entry, text, title: entry.title.toLowerCase(), body: text.toLowerCase() };
+            });
+        }));
 
     // A note is found when it holds every word, wherever in a word: this is what finds a
     // Korean noun under its particle. A word found in a title counts more than one in the text.
     const search = (query) => {
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       if (!words.length) return [];
-      return notes
-        .map((note) => {
-          const title = note.title.toLowerCase();
-          const body = note.body.toLowerCase();
-          if (!words.every((word) => title.includes(word) || body.includes(word))) return null;
-          const inTitle = words.filter((word) => title.includes(word)).length;
-          const at = Math.max(0, body.indexOf(words[0]));
-          const from = Math.max(0, at - AROUND);
-          const excerpt = (from > 0 ? "…" : "") + note.body.slice(from, at + AROUND * 2).replace(/\s+/g, " ").trim();
-          return { note, inTitle, excerpt };
-        })
-        .filter(Boolean)
-        .sort((a, b) => b.inTitle - a.inTitle)
-        .slice(0, SHOWN);
+      const found = [];
+      for (const note of notes) {
+        if (!words.every((word) => note.title.includes(word) || note.body.includes(word))) continue;
+        found.push({ note, inTitle: words.filter((word) => note.title.includes(word)).length, word: words[0] });
+      }
+      return found.sort((a, b) => b.inTitle - a.inTitle).slice(0, SHOWN);
     };
 
-    const show = (query) => {
-      const found = search(query);
+    const excerpt = ({ note, word }) => {
+      const at = Math.max(0, note.body.indexOf(word));
+      const from = Math.max(0, at - AROUND);
+      return (from > 0 ? "…" : "") + note.text.slice(from, at + AROUND * 2).replace(/\s+/g, " ").trim();
+    };
+
+    const show = () => {
+      const query = input.value.trim();
+      const found = query ? search(query) : [];
       results.replaceChildren(
-        ...found.map(({ note, excerpt }) => {
+        ...found.map((hit) => {
           const item = document.createElement("li");
           const row = document.createElement("div");
           const link = document.createElement("a");
           const text = document.createElement("small");
           row.className = "row";
-          link.href = note.url;
-          link.textContent = note.title;
-          text.textContent = excerpt;
+          link.href = hit.note.entry.url;
+          link.textContent = hit.note.entry.title;
+          text.textContent = excerpt(hit);
           row.append(link);
           item.append(row, text);
           return item;
         })
       );
-      status.textContent = query.trim() && !found.length ? NONE : "";
+      status.textContent = query && !found.length ? form.dataset.none : "";
+      if (listing) listing.hidden = Boolean(query);
     };
 
-    form.hidden = false;
-    form.addEventListener("submit", (event) => event.preventDefault());
-    fetch(INDEX)
-      .then((response) => response.json())
-      .then((index) => {
-        // The index also lists the sections and this page: only what has a text is a note
-        notes = index.filter((entry) => entry.body && entry.url !== location.href.split(/[?#]/)[0]);
-        input.value = new URLSearchParams(location.search).get("q") || "";
-        input.addEventListener("input", () => show(input.value));
-        show(input.value);
-        input.focus();
-      })
-      .catch(() => {
-        status.textContent = NONE;
-      });
+    const ask = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => load().then(show, () => (status.textContent = form.dataset.none)), WAIT);
+    };
+
+    input.addEventListener("focus", load, { once: true });
+    input.addEventListener("input", ask);
+    const asked = new URLSearchParams(location.search).get("q");
+    if (asked) {
+      input.value = asked;
+      ask();
+    }
+    if (form.hasAttribute("data-focus")) input.focus();
   })();
 </script>
+
 
 </body>
 </html>
