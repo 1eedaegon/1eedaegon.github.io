@@ -1,5 +1,4 @@
-/* void: an empty surface drawn with dots, dark or light with the system. No script, no web font,
-   no motion. */
+/* void: an empty surface drawn with dots, dark or light. No script file, no web font, no motion. */
 
 :root {
   color-scheme: dark light;
@@ -22,10 +21,13 @@
   --line: radial-gradient(var(--dot-strong) 0.8px, transparent 1.2px) 0 50% / 6px 6px repeat-x;
 }
 
-/* The same page on paper, when the system asks for light: warm rather than white, to rest the eyes */
+/* The same page on paper, warm rather than white to rest the eyes: when the system asks for
+   light, unless the reader picked dark with the button of the header, and when the reader picked
+   light. The two blocks hold the same colours. */
 
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-scheme="dark"]) {
+    color-scheme: light;
     --bg: #f3f1ea;
     --fg: #34332e;
     --ink: #161613;
@@ -36,6 +38,23 @@
     --dot-strong: #b4b0a3;
     --weight: 400;
   }
+}
+
+:root[data-scheme="light"] {
+  color-scheme: light;
+  --bg: #f3f1ea;
+  --fg: #34332e;
+  --ink: #161613;
+  --muted: #6a6860;
+  --accent: #3d6650;
+  --rule: #d5d2c7;
+  --dot: #dad7cc;
+  --dot-strong: #b4b0a3;
+  --weight: 400;
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -95,6 +114,30 @@ nav {
   width: 5px;
   height: 5px;
   background: var(--accent);
+}
+
+/* The switch between dark and light: a disc, half of it filled */
+
+.scheme {
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--muted) 50%, transparent 50%);
+  cursor: pointer;
+}
+
+.scheme:hover,
+.scheme:focus-visible {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+}
+
+.scheme:focus-visible {
+  outline: 1px dotted var(--accent);
+  outline-offset: 5px;
 }
 
 /* Footer: the grid of dots fades into the page */
