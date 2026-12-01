@@ -656,64 +656,44 @@ article > .lede {
   font: 500 16px/1.6 var(--sans);
 }
 
-/* See also: each note sits at the end of a line of dots, the nearest on the shortest line */
+/* See also: a short list, each note behind a line of dots that grows with its distance */
 
 .meta-block .nearby {
-  --step: clamp(14px, 6vw, 40px);
-  position: relative;
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 22px;
+  margin: 12px 0 0;
 }
 
 .nearby li {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
-  padding: 7px 0;
+  line-height: 1.6;
 }
 
 .nearby li::before {
   content: "";
   flex: none;
-  width: var(--step);
+  width: 6px;
   height: 6px;
   background: var(--line);
 }
 
 .nearby li:nth-child(2)::before {
-  width: calc(var(--step) * 2);
+  width: 12px;
 }
 
 .nearby li:nth-child(3)::before {
-  width: calc(var(--step) * 3);
+  width: 18px;
 }
 
 .nearby li:nth-child(4)::before {
-  width: calc(var(--step) * 4);
+  width: 24px;
 }
 
 .nearby li:nth-child(n + 5)::before {
-  width: calc(var(--step) * 5);
+  width: 30px;
 }
 
 .nearby a {
   min-width: 0;
-  color: var(--ink);
-}
-
-.nearby a::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 10px;
-  vertical-align: 0.15em;
-  background: var(--accent);
-}
-
-.nearby a:hover,
-.nearby a:focus-visible {
-  color: var(--accent);
 }
