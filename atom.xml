@@ -21,7 +21,8 @@
         
         <content type="html" xml:base="https://1eedaegon.github.io/posts/typst/">&lt;p&gt;이 글은 front matter에 &lt;code&gt;math = &quot;typst&quot;&lt;/code&gt;가 있어서, 달러 기호 사이를 Typst 수식으로 읽습니다.
 구분자는 &lt;a href=&quot;https://1eedaegon.github.io/posts/attention/&quot;&gt;LaTeX으로 쓴 글&lt;/a&gt;과 같습니다. 문장 안에서는 &lt;code&gt;$…$&lt;/code&gt;, 따로 떼어
-쓸 때는 &lt;code&gt;$$…$$&lt;/code&gt;입니다. [@typst-math]&lt;/p&gt;
+쓸 때는 &lt;code&gt;$$…$$&lt;/code&gt;입니다. 문법은 &lt;a rel=&quot;external&quot; title=&quot;Typst Documentation: Math&quot; href=&quot;https://typst.app/docs/reference/math/&quot;&gt;Typst 수식 문서&lt;/a&gt;에
+있습니다.&lt;/p&gt;
 &lt;p&gt;같은 Attention 식이 Typst에서는 이렇게 짧아집니다. 여기서 &lt;math&gt;&lt;msub&gt;&lt;mi&gt;𝑑&lt;/mi&gt;&lt;mi&gt;𝑘&lt;/mi&gt;&lt;/msub&gt;&lt;/math&gt;는 Key 벡터의 차원입니다.&lt;/p&gt;
 &lt;p&gt;&lt;math display=&quot;block&quot;&gt;&lt;mo lspace=&quot;0em&quot; rspace=&quot;0em&quot;&gt;Attention&lt;/mo&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mrow&gt;&lt;mi&gt;𝑄&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;𝐾&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;𝑉&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo form=&quot;prefix&quot; lspace=&quot;0em&quot; rspace=&quot;0em&quot;&gt;softmax&lt;/mo&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;𝑄&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;𝐾&lt;/mi&gt;&lt;mi&gt;𝑇&lt;/mi&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;msqrt&gt;&lt;msub&gt;&lt;mi&gt;𝑑&lt;/mi&gt;&lt;mi&gt;𝑘&lt;/mi&gt;&lt;/msub&gt;&lt;/msqrt&gt;&lt;/mfrac&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mi&gt;𝑉&lt;/mi&gt;&lt;/math&gt;&lt;/p&gt;
 &lt;h2 id=&quot;haengryeol-gyeongu-nanugi-jeongryeol&quot;&gt;행렬, 경우 나누기, 정렬&lt;/h2&gt;
@@ -49,8 +50,8 @@
         
         <content type="html" xml:base="https://1eedaegon.github.io/posts/attention/">&lt;p&gt;이 블로그의 기본 수식 언어는 LaTeX입니다. 문장 안에서는 &lt;code&gt;$…$&lt;/code&gt;, 따로 떼어 쓸 때는 &lt;code&gt;$$…$$&lt;/code&gt;를
 씁니다. 예를 들어 Key 벡터의 차원 &lt;math&gt;&lt;msub&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/msub&gt;&lt;/math&gt;는 이렇게 문장 안에 들어갑니다.&lt;/p&gt;
-&lt;p&gt;Scaled Dot-Product Attention은 Query와 Key의 유사도로 Value를 가중합합니다.
-[@attention]&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; title=&quot;Attention Is All You Need&quot; href=&quot;https://arxiv.org/abs/1706.03762&quot;&gt;Scaled Dot-Product Attention&lt;/a&gt;은
+Query와 Key의 유사도로 Value를 가중합합니다.&lt;/p&gt;
 &lt;p&gt;&lt;math display=&quot;block&quot;&gt;&lt;mrow&gt;&lt;mrow&gt;&lt;mspace/&gt;&lt;mi&gt;Attention&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;&amp;ApplyFunction;&lt;/mo&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;Q&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;V&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mrow&gt;&lt;mrow&gt;&lt;mspace/&gt;&lt;mi&gt;softmax&lt;/mi&gt;&lt;/mrow&gt;&lt;mo lspace=&quot;0.1667em&quot;&gt;&amp;ApplyFunction;&lt;/mo&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;Q&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;msqrt&gt;&lt;msub&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/msub&gt;&lt;/msqrt&gt;&lt;/mfrac&gt;&lt;mo rspace=&quot;0.1667em&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mi&gt;V&lt;/mi&gt;&lt;/math&gt;&lt;/p&gt;
 &lt;h2 id=&quot;markdowni-geondeuriji-anhneun-susig&quot;&gt;Markdown이 건드리지 않는 수식&lt;/h2&gt;
 &lt;p&gt;밑줄, 별표, 역슬래시가 섞여 있어도 수식은 그대로 전달됩니다. &lt;math&gt;&lt;msub&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo lspace=&quot;0.2222em&quot; rspace=&quot;0.2222em&quot;&gt;∗&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo lspace=&quot;0.2222em&quot; rspace=&quot;0.2222em&quot;&gt;∗&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/msub&gt;&lt;/math&gt;,

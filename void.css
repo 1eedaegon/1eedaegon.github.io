@@ -472,12 +472,12 @@ article > time + small {
   text-underline-offset: 4px;
 }
 
-/* A link that leaves the site says so */
+/* The number after a link that leaves the site: its place in the references under the note */
 
-.prose a[rel~="external"]::after {
-  content: "↗";
-  margin-left: 2px;
+.prose .cite {
+  margin-left: 3px;
   font: 0.75em var(--mono);
+  text-decoration: none;
 }
 
 .prose a:hover,
