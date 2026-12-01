@@ -974,3 +974,18 @@ nav.pager {
   margin: -28px 0 40px;
   font-size: 14px;
 }
+
+/* What a code block can carry besides its language: marked lines, and a name printed above */
+
+.giallo-l[style*="background-color"] {
+  background-color: var(--dot) !important;
+}
+
+.prose pre code[data-name]::before {
+  content: attr(data-name);
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
