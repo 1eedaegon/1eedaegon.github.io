@@ -967,3 +967,10 @@ nav.pager {
   font-size: 12px;
   overflow-wrap: anywhere;
 }
+
+/* On the homepage, the words to look for are asked between the title and the list */
+
+.hero + .search input {
+  margin: -28px 0 40px;
+  font-size: 14px;
+}
