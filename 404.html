@@ -1,65 +1,7 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
-  <title>1eedaegon</title>
-  <meta name="description" content="시스템, 메모리, 계산에 관한 노트.">
-  <meta name="author" content="1eedaegon">
-  <link rel="canonical" href="https://1eedaegon.github.io">
-  <meta property="og:site_name" content="1eedaegon">
-  <meta property="og:title" content="1eedaegon">
-  <meta property="og:description" content="시스템, 메모리, 계산에 관한 노트.">
-  <meta property="og:url" content="https://1eedaegon.github.io">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ko">
-  <meta property="og:image" content="https://1eedaegon.github.io/void-card.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" type="application/atom+xml" title="1eedaegon" href="https://1eedaegon.github.io/atom.xml">
-  <link rel="stylesheet" href="https://1eedaegon.github.io/void.css?h=ae64888e36986617e80d">
+<meta charset="utf-8">
+<title>1eedaegon.io로 옮겼습니다</title>
 <meta name="robots" content="noindex">
-
-</head>
-<body>
-  <header>
-    <a class="home" href="https://1eedaegon.github.io/" aria-label="1eedaegon"></a>
-    <nav aria-label="Main">
-      <a href="https://1eedaegon.github.io/series/">시리즈</a>
-      <a href="https://1eedaegon.github.io/tags/">태그</a>
-      <a href="https://1eedaegon.github.io/search/">검색</a>
-      <a href="https://1eedaegon.github.io/about/">소개</a>
-      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
-    </nav>
-  </header>
-  <main>
-<p class="eyebrow">404</p>
-<h1>여기엔 아무것도 없습니다</h1>
-<p class="muted"><a href="https://1eedaegon.github.io/">← 노트로 돌아가기</a></p>
-
-  </main>
-  <footer>
-    <a href="https://1eedaegon.github.io/atom.xml">rss</a>
-  </footer>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const button = document.querySelector(".scheme");
-      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-      button.hidden = false;
-      button.addEventListener("click", () => {
-        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
-        // Picking what the system asks for anyway goes back to following it
-        const follows = picked === system();
-        if (follows) delete root.dataset.scheme;
-        else root.dataset.scheme = picked;
-        try {
-          if (follows) localStorage.removeItem("scheme");
-          else localStorage.setItem("scheme", picked);
-        } catch (e) {}
-      });
-    })();
-  </script>
-</body>
-</html>
+<script>location.replace("https://1eedaegon.io/ko" + location.pathname + location.search + location.hash);</script>
+<p>이 블로그는 <a href="https://1eedaegon.io/ko/">https://1eedaegon.io/ko/</a>로 옮겼습니다.</p>
